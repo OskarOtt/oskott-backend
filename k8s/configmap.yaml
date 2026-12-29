@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oskott-backend-config
+  labels:
+    app: oskott-backend
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+  FRONTEND_URL: "https://oskott.com"

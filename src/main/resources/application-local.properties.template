@@ -1,0 +1,13 @@
+# Copy this file to application-local.properties and fill in your local values.
+# application-local.properties is gitignored — never commit it.
+
+# JWT (any long random string; HMAC-SHA256 requires >= 32 bytes)
+JWT_SECRET=jwtSecret_REPLACE_ME_with_a_long_random_string
+
+# Seed admin user (leave blank to skip seeding)
+SEED_ADMIN_USERNAME=admin
+SEED_ADMIN_EMAIL=admin@example.com
+SEED_ADMIN_DISPLAY_NAME=Administrator
+SEED_ADMIN_PASSWORD=change-me-admin-password
+
+FRONTEND_URL=http://localhost:5173
