@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local config (never commit real secrets) ###
+application-local.properties
+k8s/secret.yaml

@@ -4,6 +4,9 @@ import com.oskott.oskottbackend.auth.EmailAlreadyRegisteredException;
 import com.oskott.oskottbackend.auth.InvalidCredentialsException;
 import com.oskott.oskottbackend.auth.InvalidRefreshTokenException;
 import com.oskott.oskottbackend.auth.UsernameAlreadyTakenException;
+import com.oskott.oskottbackend.pushup.InvalidEntryAmountException;
+import com.oskott.oskottbackend.pushup.InvalidEntryDateException;
+import com.oskott.oskottbackend.pushup.UserNotFoundException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,6 +27,16 @@ public class ApiExceptionHandler {
     @ExceptionHandler({InvalidCredentialsException.class, InvalidRefreshTokenException.class})
     public ResponseEntity<Object> handleUnauthorized(RuntimeException ex) {
         return body(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<Object> handleNotFound(RuntimeException ex) {
+        return body(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler({InvalidEntryDateException.class, InvalidEntryAmountException.class})
+    public ResponseEntity<Object> handleBadRequest(RuntimeException ex) {
+        return body(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
