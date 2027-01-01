@@ -4,6 +4,7 @@ import com.oskott.oskottbackend.auth.EmailAlreadyRegisteredException;
 import com.oskott.oskottbackend.auth.InvalidCredentialsException;
 import com.oskott.oskottbackend.auth.InvalidRefreshTokenException;
 import com.oskott.oskottbackend.auth.UsernameAlreadyTakenException;
+import com.oskott.oskottbackend.passwordreset.InvalidResetTokenException;
 import com.oskott.oskottbackend.pushup.InvalidEntryAmountException;
 import com.oskott.oskottbackend.pushup.InvalidEntryDateException;
 import com.oskott.oskottbackend.pushup.UserNotFoundException;
@@ -34,7 +35,7 @@ public class ApiExceptionHandler {
         return body(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
-    @ExceptionHandler({InvalidEntryDateException.class, InvalidEntryAmountException.class})
+    @ExceptionHandler({InvalidEntryDateException.class, InvalidEntryAmountException.class, InvalidResetTokenException.class})
     public ResponseEntity<Object> handleBadRequest(RuntimeException ex) {
         return body(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
