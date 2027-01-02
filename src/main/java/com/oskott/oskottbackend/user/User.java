@@ -44,7 +44,7 @@ public class User {
 
     public User(String username, String email, String displayName, String passwordHash, Role role) {
         this.username = username;
-        this.email = email;
+        this.email = email == null ? null : email.toLowerCase();
         this.displayName = displayName;
         this.passwordHash = passwordHash;
         this.role = role;

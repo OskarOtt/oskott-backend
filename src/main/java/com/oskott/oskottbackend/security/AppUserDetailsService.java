@@ -21,7 +21,7 @@ public class AppUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = userRepository
-                .findByEmail(email)
+                .findByEmail(email.toLowerCase())
                 .orElseThrow(() -> new UsernameNotFoundException("No user with email " + email));
 
         return org.springframework.security.core.userdetails.User.builder()

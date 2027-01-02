@@ -33,6 +33,28 @@ class AuthServiceTest {
     }
 
     @Test
+    void registerWithMixedCaseEmailThenLoginWithDifferentCaseSucceeds() {
+        AuthResponse registerResponse = authService.register(
+                new RegisterRequest("mixedcaseuser", "MixedCase@Example.COM", "Mixed Case", "password123"));
+        assertThat(registerResponse.accessToken()).isNotBlank();
+
+        assertThat(userRepository.existsByEmail("mixedcase@example.com")).isTrue();
+
+        AuthResponse loginResponse =
+                authService.login(new LoginRequest("MIXEDCASE@EXAMPLE.COM", "password123"));
+        assertThat(loginResponse.accessToken()).isNotBlank();
+    }
+
+    @Test
+    void registerWithDuplicateEmailDifferentCaseThrows() {
+        authService.register(new RegisterRequest("caseuser1", "same@example.com", "Case One", "password123"));
+
+        org.junit.jupiter.api.Assertions.assertThrows(
+                EmailAlreadyRegisteredException.class,
+                () -> authService.register(new RegisterRequest("caseuser2", "SAME@EXAMPLE.COM", "Case Two", "password123")));
+    }
+
+    @Test
     void registerWithDuplicateEmailThrows() {
         String email = "duplicate@example.com";
         authService.register(new RegisterRequest("dupe1", email, "Dupe One", "password123"));

@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-lowercase-user-emails
+      author: oskott-backend
+      comment: Logins are now case-insensitive; normalize any existing mixed-case emails to lowercase.
+      changes:
+        - sql:
+            sql: UPDATE users SET email = LOWER(email) WHERE email <> LOWER(email)

@@ -51,14 +51,16 @@ public class AdminUserSeeder implements CommandLineRunner {
             return;
         }
 
-        if (userRepository.existsByEmail(seedAdminEmail) || userRepository.existsByUsername(seedAdminUsername)) {
-            log.info("Admin user {} already exists; skipping seeding.", seedAdminEmail);
+        String email = seedAdminEmail.toLowerCase();
+
+        if (userRepository.existsByEmail(email) || userRepository.existsByUsername(seedAdminUsername)) {
+            log.info("Admin user {} already exists; skipping seeding.", email);
             return;
         }
 
         userRepository.save(new User(
                 seedAdminUsername,
-                seedAdminEmail,
+                email,
                 seedAdminDisplayName,
                 passwordEncoder.encode(seedAdminPassword),
                 Role.ADMIN));

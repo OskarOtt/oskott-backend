@@ -24,16 +24,18 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
+        String email = request.email().toLowerCase();
+
         if (userRepository.existsByUsername(request.username())) {
             throw new UsernameAlreadyTakenException(request.username());
         }
-        if (userRepository.existsByEmail(request.email())) {
-            throw new EmailAlreadyRegisteredException(request.email());
+        if (userRepository.existsByEmail(email)) {
+            throw new EmailAlreadyRegisteredException(email);
         }
 
         User user = new User(
                 request.username(),
-                request.email(),
+                email,
                 request.displayName(),
                 passwordEncoder.encode(request.password()),
                 Role.USER);
@@ -43,7 +45,9 @@ public class AuthService {
     }
 
     public AuthResponse login(LoginRequest request) {
-        User user = userRepository.findByEmail(request.email()).orElseThrow(InvalidCredentialsException::new);
+        User user = userRepository
+                .findByEmail(request.email().toLowerCase())
+                .orElseThrow(InvalidCredentialsException::new);
 
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new InvalidCredentialsException();
